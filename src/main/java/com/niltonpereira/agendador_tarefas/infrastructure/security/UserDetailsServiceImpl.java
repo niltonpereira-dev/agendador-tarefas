@@ -3,13 +3,10 @@ package com.niltonpereira.agendador_tarefas.infrastructure.security;
 
 import com.niltonpereira.agendador_tarefas.business.dto.UsuarioDTO;
 import com.niltonpereira.agendador_tarefas.infrastructure.client.UsuarioClient;
-import com.niltonpereira.usuario.infrastructure.entity.Usuario;
-import com.niltonpereira.usuario.infrastructure.repository.UsuarioRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.security.core.userdetails.UserDetailsService;
-import org.springframework.security.core.userdetails.UsernameNotFoundException;
+
 
 public class UserDetailsServiceImpl  {
 
