@@ -3,6 +3,7 @@ package com.niltonpereira.agendador_tarefas.controller;
 
 import com.niltonpereira.agendador_tarefas.business.dto.TarefasDTO;
 import com.niltonpereira.agendador_tarefas.business.service.TarefaService;
+import com.niltonpereira.agendador_tarefas.infrastructure.enums.StatusNotificacaoEnum;
 import lombok.RequiredArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
@@ -36,5 +37,26 @@ public class TarefaController {
     public ResponseEntity<List<TarefasDTO>> buscarTarefasPorEmail(@RequestHeader("Authorization") String token){
         List<TarefasDTO> tarefas =  tarefaService.buscarTarefasPorEmail(token);
         return ResponseEntity.ok(tarefas);
+    }
+
+    @DeleteMapping
+    public ResponseEntity<Void> deletaPorId(@RequestParam("id") String id){
+
+        tarefaService.deletaTarefaPorId(id);
+        return ResponseEntity.ok().build();
+    }
+
+    @PatchMapping
+    public ResponseEntity<TarefasDTO> alterarStatusNotificação(@RequestParam("status")StatusNotificacaoEnum status,
+                                                               @RequestParam("id") String id){
+        return ResponseEntity.ok(tarefaService.alterarStatus(status, id));
+    }
+
+    @PutMapping
+    public ResponseEntity<TarefasDTO> updateTarefas(@RequestBody TarefasDTO tarefasDTO,
+                                                    @RequestParam("id") String id){
+
+        return ResponseEntity.ok(tarefaService.updateTarefas(tarefasDTO, id));
+
     }
 }
